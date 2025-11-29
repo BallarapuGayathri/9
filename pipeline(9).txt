@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+    stages {
+        stage('Clone repository') {
+            steps {
+                git 'https://github.com/Milky19/docker-jenkins.git'
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t mywebsite .'
+            }
+        }
+        stage('Run Docker Container') {
+            steps {
+                sh 'docker run -d -p 8181:80 --name myapp mywebsite'
+            }
+        }
+    }
+}
