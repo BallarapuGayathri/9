@@ -3,7 +3,7 @@ pipeline {
     stages {
         stage('Clone repository') {
             steps {
-                git 'https://github.com/Milky19/docker-jenkins.git'
+                git 'https://github.com/BallarapuGayathri/git-9-.git'
             }
         }
         stage('Build Docker Image') {
@@ -18,3 +18,4 @@ pipeline {
         }
     }
 }
+
